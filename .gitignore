@@ -45,8 +45,15 @@ db/*.db
 db/*.db-shm
 db/*.db-wal
 
+# Backup files
+*.bak
+lib/db-sqlite.ts.bak
+
 # Generated files
 *.log
+
+# Keep demo data for static deployment
+!data/demo-data.json
 
 # IDE
 .vscode/

@@ -59,7 +59,7 @@ export function DataExporter() {
         'Cost',
         'Status',
       ];
-      const rows = runsData.runs.map((run: any) => [
+      const rows: string[][] = runsData.runs.map((run: any) => [
         run.id,
         run.timestamp,
         run.duration_seconds,
@@ -72,7 +72,7 @@ export function DataExporter() {
 
       const csvContent = [
         headers.join(','),
-        ...rows.map((row) => row.join(',')),
+        ...rows.map((row: string[]) => row.join(',')),
       ].join('\n');
 
       const blob = new Blob([csvContent], { type: 'text/csv' });

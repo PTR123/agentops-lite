@@ -44,8 +44,9 @@ export function TokenTracker() {
     }
   }
 
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
+  const formatDate = (dateStr: any) => {
+    if (!dateStr) return '';
+    const date = new Date(dateStr as string);
     return period === 'daily'
       ? date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
       : period === 'weekly'
@@ -120,7 +121,7 @@ export function TokenTracker() {
                 tickFormatter={(value) => `$${value.toFixed(2)}`}
               />
               <Tooltip
-                formatter={(value: number) => [`$${value.toFixed(4)}`, 'Cost']}
+                formatter={(value) => [`$${(value as number)?.toFixed(4) ?? '0.0000'}`, 'Cost']}
                 labelFormatter={formatDate}
               />
               <Line

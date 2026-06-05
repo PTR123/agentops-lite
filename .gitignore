@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Database files (exclude from git, generate locally)
+db/*.db
+db/*.db-shm
+db/*.db-wal
+
+# Generated files
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Scripts output
+scripts/output/
